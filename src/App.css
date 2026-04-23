@@ -1,0 +1,1077 @@
+/* ── Palette ─────────────────────────────────────────────────────────────── */
+:root {
+  --teal:   #17b29e;
+  --purple: #748ac5;
+  --blue:   #00addb;
+  --yellow: #fdb714;
+  --green:  #85c441;
+  --pink:   #e9177a;
+  --grey:   #4f5b6f;
+
+  /* Semantic aliases */
+  --color-initial: var(--blue);
+  --color-final:   var(--pink);
+  --color-cta:     var(--teal);
+}
+
+/* ── App shell ───────────────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f0f4f7;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app-header {
+  background: var(--grey);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.app-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.app-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  padding: 14px 0;
+  white-space: nowrap;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────────── */
+
+.tab-nav {
+  display: flex;
+  gap: 2px;
+  align-self: stretch;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0 14px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  align-self: stretch;
+}
+
+.tab-btn:hover { color: rgba(255,255,255,0.85); }
+
+.tab-btn--active {
+  color: white;
+  border-bottom-color: var(--teal);
+}
+
+/* ── Main content ────────────────────────────────────────────────────────── */
+
+.app-main {
+  flex: 1;
+  padding: 24px 16px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 80px 24px;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+/* ── Gas Laws Tab — two-column layout ───────────────────────────────────── */
+
+.gas-laws-tab {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.panel-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controls-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .gas-laws-tab {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .panel-col { align-items: center; }
+}
+
+/* ── Gas panel ───────────────────────────────────────────────────────────── */
+
+.gas-panel {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.gas-canvas {
+  display: block;
+  border-radius: 6px;
+  background: #f4f8fb;
+  width: 400px;
+  height: 400px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+/* ── State readout ───────────────────────────────────────────────────────── */
+
+.state-readout {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.readout-item {
+  flex: 1 1 80px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.readout-var {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--grey);
+}
+
+.readout-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout-unit {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ── Gas law banner ──────────────────────────────────────────────────────── */
+
+.gas-law-banner {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  padding: 9px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--purple);
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.1px;
+}
+
+/* ── Sliders section ─────────────────────────────────────────────────────── */
+
+.sliders-section {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  padding: 18px 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── DualSlider ──────────────────────────────────────────────────────────── */
+
+.dual-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  user-select: none;
+}
+
+.ds-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.ds-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #1e293b;
+  flex: 1;
+}
+
+.ds-unit {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-right: 4px;
+}
+
+/* ── Lock button ─────────────────────────────────────────────────────────── */
+
+.ds-lock-btn {
+  background: none;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 3px 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #94a3b8;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.ds-lock-btn:hover:not(:disabled) {
+  border-color: var(--grey);
+  color: var(--grey);
+}
+
+.ds-lock-btn--on {
+  border-color: var(--pink);
+  color: var(--pink);
+  background: #fef0f7;
+}
+
+.ds-lock-btn--on:hover:not(:disabled) {
+  border-color: #c5116b;
+  color: #c5116b;
+}
+
+.ds-lock-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── Track ───────────────────────────────────────────────────────────────── */
+
+.ds-track-wrap {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+
+.ds-track-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #dde3ea;
+  border-radius: 2px;
+}
+
+.ds-fill {
+  position: absolute;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--blue), var(--pink));
+  pointer-events: none;
+}
+
+.ds-playhead {
+  position: absolute;
+  width: 3px;
+  height: 20px;
+  background: var(--grey);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── Thumbs ──────────────────────────────────────────────────────────────── */
+
+.ds-thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  border: 2.5px solid white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.ds-thumb:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.ds-thumb:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.ds-playing .ds-thumb {
+  cursor: default;
+  pointer-events: none;
+}
+
+.ds-thumb--i {
+  background: var(--blue);
+  z-index: 2;
+}
+
+.ds-thumb--f {
+  background: var(--pink);
+  z-index: 3;
+}
+
+.ds-thumb--answer {
+  cursor: default;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px rgba(233,23,122,0.25), 0 1px 4px rgba(0,0,0,0.25);
+}
+
+/* ── Value labels ────────────────────────────────────────────────────────── */
+
+.ds-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+
+.ds-val-i {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.ds-val-f {
+  color: var(--pink);
+  font-weight: 600;
+}
+
+.ds-val-const {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* ── Playback controls ───────────────────────────────────────────────────── */
+
+.playback-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.play-btn {
+  background: var(--teal);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  min-width: 120px;
+}
+
+.play-btn:hover { background: #12927f; }
+
+.play-btn--pausing {
+  background: var(--grey);
+}
+.play-btn--pausing:hover { background: #3c4757; }
+
+.secondary-btn {
+  background: none;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.875rem;
+  color: #64748b;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  border-color: var(--grey);
+  color: #1e293b;
+}
+
+.secondary-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── App shell — drawer-aware padding ───────────────────────────────────── */
+
+/* Reserve space for the 36px tab that's always visible */
+.app--has-drawer {
+  padding-right: 36px;
+  transition: padding-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* When drawer is open, also reserve the 300px content width */
+.app--has-drawer.app--drawer-open {
+  padding-right: 336px;
+}
+
+/* ── Practice drawer ─────────────────────────────────────────────────────── */
+
+.practice-drawer {
+  position: fixed;
+  /* sit just below the sticky header (14px pad + 1.2rem font + 14px pad) */
+  top: calc(28px + 1.2rem);
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  z-index: 20;
+  /* closed: show only the 36px tab strip */
+  transform: translateX(calc(100% - 36px));
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+}
+
+.practice-drawer--open {
+  transform: translateX(0);
+}
+
+.practice-drawer-tab {
+  flex: 0 0 36px;
+  background: var(--grey);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px 0 0 8px;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.18);
+  transition: background 0.15s;
+  padding: 0;
+}
+
+.practice-drawer-tab:hover {
+  background: #3c4757;
+}
+
+.practice-drawer-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.practice-drawer-content {
+  width: 300px;
+  background: white;
+  overflow-y: auto;
+  box-shadow: -3px 0 20px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Strip card styling from PracticePanel inside the drawer */
+.practice-drawer-content .practice-panel {
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1;
+}
+
+.practice-drawer-content .practice-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* ── Mode toggle ─────────────────────────────────────────────────────────── */
+
+.mode-toggle {
+  display: flex;
+  gap: 0;
+  background: #e8edf2;
+  border-radius: 8px;
+  padding: 3px;
+  width: 100%;
+}
+
+.mode-toggle-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.mode-toggle-btn--active {
+  background: white;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.mode-toggle-btn:not(.mode-toggle-btn--active):hover {
+  color: #1e293b;
+}
+
+/* ── Steady-mode and constant-mode thumbs ────────────────────────────────── */
+
+.ds-thumb--steady,
+.ds-thumb--constant {
+  background: var(--teal);
+  z-index: 2;
+}
+
+.ds-val-steady {
+  font-weight: 600;
+  color: var(--teal);
+}
+
+/* ── Solve-for label ─────────────────────────────────────────────────────── */
+
+.ds-val-solve {
+  font-weight: 700;
+  color: var(--purple);
+  font-style: italic;
+}
+
+/* ── Practice mode hint ──────────────────────────────────────────────────── */
+
+.practice-mode-hint {
+  background: #f0f4f7;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── Practice panel ──────────────────────────────────────────────────────── */
+
+.practice-panel {
+  flex: 0 0 280px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.practice-header {
+  background: var(--grey);
+  padding: 12px 18px;
+}
+
+.practice-title {
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.1px;
+}
+
+.practice-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.practice-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.practice-badge {
+  display: inline-block;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.practice-hint-btn {
+  margin-left: auto;
+  background: none;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.practice-hint-btn:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.practice-hint-btn--active {
+  background: #f0f0fb;
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.practice-hint-box {
+  background: #f4f0fb;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--purple);
+  font-style: italic;
+  text-align: center;
+}
+
+.practice-question {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #1e293b;
+  margin: 0;
+}
+
+/* ── Given-values grid ───────────────────────────────────────────────────── */
+
+.practice-given {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.practice-given-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--grey);
+}
+
+.practice-given-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.practice-given-item {
+  background: white;
+  border-radius: 6px;
+  border: 1.5px solid #e2e8f0;
+  padding: 4px 9px;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 60px;
+}
+
+.practice-given-var {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-given-val {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-given-unit {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.practice-solve-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.practice-solve-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--grey);
+}
+
+.practice-solve-var {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--purple);
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-solve-unit {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.practice-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.practice-input {
+  flex: 1;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 0;
+}
+
+.practice-input:focus {
+  border-color: var(--teal);
+}
+
+.practice-input--correct {
+  border-color: var(--green);
+  background: #f0faf0;
+}
+
+.practice-input--incorrect {
+  border-color: var(--pink);
+  background: #fff0f5;
+}
+
+.practice-unit {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.practice-feedback {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+
+.practice-feedback--correct {
+  background: #edfaf0;
+  color: #1a7a3a;
+}
+
+.practice-feedback--incorrect {
+  background: #fff0f5;
+  color: #b3144e;
+}
+
+.practice-solution {
+  background: #f8fafc;
+  border-radius: 7px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.practice-solution-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--grey);
+}
+
+.practice-solution-text {
+  font-size: 0.82rem;
+  color: #334155;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.practice-btn {
+  flex: 1;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.practice-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.practice-btn--submit {
+  background: var(--teal);
+  color: white;
+}
+.practice-btn--submit:hover:not(:disabled) { background: #12927f; }
+
+.practice-btn--next {
+  background: var(--purple);
+  color: white;
+}
+.practice-btn--next:hover { background: #5a72b0; }
+
+.practice-btn--reset {
+  background: none;
+  border: 1.5px solid #cbd5e1;
+  color: #64748b;
+}
+.practice-btn--reset:hover:not(:disabled) {
+  border-color: var(--grey);
+  color: #1e293b;
+}
+
+@media (max-width: 640px) {
+  .practice-drawer-content {
+    width: 260px;
+  }
+}
+
+/* ── Energy tab ──────────────────────────────────────────────────────────── */
+
+.energy-lock-hint {
+  background: #f0f4f7;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── EnergySlider fill and thumb ─────────────────────────────────────────── */
+
+.es-fill {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.es-thumb {
+  /* color set dynamically via inline style */
+  border: 2.5px solid white;
+}
+
+.es-val {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #1e293b;
+}
+
+/* ── Tour help button ────────────────────────────────────────────────────── */
+
+.tour-help-btn {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tour-help-btn:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: white;
+}
+
+/* ── Tutorial overlay ────────────────────────────────────────────────────── */
+
+/* Blocks all pointer events to the app underneath */
+.tutorial-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+}
+
+/* Full dim when no element is highlighted */
+.tutorial-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 901;
+  pointer-events: none;
+}
+
+/* Spotlight: punches a hole in the dim overlay around the target element */
+.tutorial-spotlight {
+  position: fixed;
+  border-radius: 8px;
+  z-index: 901;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px var(--teal), 0 0 0 9999px rgba(0,0,0,0.6);
+}
+
+/* Tooltip card */
+@keyframes tutorial-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tutorial-card {
+  position: fixed;
+  z-index: 902;
+  background: white;
+  border-radius: 12px;
+  padding: 18px 20px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  animation: tutorial-card-in 0.2s ease both;
+}
+
+.tutorial-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.tutorial-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: background 0.2s;
+}
+.tutorial-dot--active { background: var(--teal); }
+.tutorial-dot--done   { background: #94a3b8; }
+
+.tutorial-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.tutorial-card-desc {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.tutorial-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tutorial-skip-btn {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.tutorial-skip-btn:hover { color: #64748b; }
+
+.tutorial-card-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.tutorial-nav-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tutorial-nav-btn--back {
+  background: #f1f5f9;
+  color: #475569;
+}
+.tutorial-nav-btn--back:hover { background: #e2e8f0; }
+
+.tutorial-nav-btn--next {
+  background: var(--teal);
+  color: white;
+}
+.tutorial-nav-btn--next:hover { background: #12927f; }
